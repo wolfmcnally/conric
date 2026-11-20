@@ -1,0 +1,13 @@
+{
+  "active_imports": [],
+  "adopted": false,
+  "format": "starter.multioperator.v1",
+  "historical_plans": {},
+  "mode": "retrofit",
+  "original_log_bytes": 0,
+  "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "phase_mapping": {},
+  "source_archive_sha256": "398734736691dc08f6f6d5c9877fc5a0881234dcf97d7439f1fab7d025823379",
+  "source_commit": "ed9286297e92b8c049f70eb15a3b5556ed107ff0",
+  "writer": "conric-maintainer"
+}

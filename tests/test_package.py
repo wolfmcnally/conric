@@ -179,7 +179,7 @@ def release_source(tmp_path):
         Path(__file__).resolve().parents[1],
         source,
         ignore=shutil.ignore_patterns(
-            ".venv", "__pycache__", ".pytest_cache", ".ruff_cache", "dist"
+            ".venv", "__pycache__", ".pytest_cache", ".ruff_cache", "dist", ".kickoff"
         ),
     )
     return source

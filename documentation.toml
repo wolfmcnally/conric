@@ -1,0 +1,17 @@
+[tools]
+mdbook = "0.4.50"
+admonish = "1.19.0"
+rust = "1.91.1"
+
+[book]
+directory = "manual"
+
+[preview]
+port = 3047
+
+[deploy]
+# Publication is not chosen; no Pages workflow, permission or URL is configured.
+repository = ""
+release_branch = "master"
+workflow = ""
+url = ""

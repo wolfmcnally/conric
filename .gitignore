@@ -19,3 +19,18 @@ venv/
 # Coverage
 .coverage
 htmlcov/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Agentic harness runtime state
+.claude/scheduled_tasks.lock
+.claude/settings.local.json
+.claude/projects/
+.codex/cache/
+.kickoff/
+/.collaboration-views/
