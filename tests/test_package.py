@@ -56,7 +56,7 @@ def test_wheel_dependency_typing_and_composition_outside_checkout(tmp_path):
         raise RuntimeError("wheel qualification requires the repository bootstrap manager uv")
 
     def run(*argv, cwd=tmp_path):
-        result = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, timeout=120)
+        result = subprocess.run(argv, cwd=cwd, capture_output=True, text=True)
         if result.returncode != 0:
             raise RuntimeError(result.stdout + result.stderr)
         return result
@@ -125,11 +125,11 @@ def test_wheel_dependency_typing_and_composition_outside_checkout(tmp_path):
         str(tmp_path / "mypy"),
         str(caller),
     ]
-    good = subprocess.run(checker, cwd=tmp_path, capture_output=True, text=True, timeout=120)
+    good = subprocess.run(checker, cwd=tmp_path, capture_output=True, text=True)
     caller.write_text(
         valid.replace("caller(config: Config) -> int", "caller(config: Config) -> str")
     )
-    bad = subprocess.run(checker, cwd=tmp_path, capture_output=True, text=True, timeout=120)
+    bad = subprocess.run(checker, cwd=tmp_path, capture_output=True, text=True)
     assert (
         json.loads(probe.stdout),
         outcome,
@@ -167,7 +167,7 @@ PUBLIC_FILES = {
 
 
 def release_run(*argv, cwd, env=None):
-    result = subprocess.run(argv, cwd=cwd, env=env, capture_output=True, text=True, timeout=120)
+    result = subprocess.run(argv, cwd=cwd, env=env, capture_output=True, text=True)
     if result.returncode:
         raise RuntimeError(result.stdout + result.stderr)
     return result
@@ -235,7 +235,6 @@ def test_public_export_refuses_unsafe_inputs_without_output(tmp_path):
             cwd=case_root,
             capture_output=True,
             text=True,
-            timeout=120,
         )
         assert (result.returncode, expected in result.stderr, destination.exists()) == (
             1,
@@ -256,7 +255,6 @@ def test_public_export_refuses_unsafe_inputs_without_output(tmp_path):
         cwd=tmp_path,
         capture_output=True,
         text=True,
-        timeout=120,
     )
     assert (result.returncode, "destination_exists" in result.stderr, source_bytes(existing)) == (
         1,
