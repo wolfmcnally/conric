@@ -1,6 +1,6 @@
 [project]
 name = "conric"
-version = "0.1.0"
+version = "1.0.0"
 description = "Composable YAML configuration library with leaf-owned schemas."
 requires-python = ">=3.11"
 readme = "README.md"

@@ -2,7 +2,7 @@
 
 Conric has shipped. The operator ended greenfield development with 0.1.0 as the baseline, including earlier supported callers, data and upgrade paths. Carry that contract forward with each release.
 
-Preserve the Python composition and resolution API, provider selection, configuration precedence, redaction and local-only enforcement. Keep documented defaults and machine-readable results stable. A bug fix must maintain compatibility. Prefer additive changes and simplify private implementation details where no supported behavior depends on them.
+Preserve the Python loading and composition API, precedence, provenance, unresolved secret references, redaction and callable validation. Callers own provider selection, secret resolution and network policy. Keep documented defaults and machine-readable results stable. A bug fix must maintain compatibility. Prefer additive changes and simplify private implementation details where no supported behavior depends on them.
 
 Exercise affected callers and supported saved data from a released version or a faithful fixture. Verify results, including reopening and recovery where relevant. Never discard or silently reinterpret operator data.
 
