@@ -2,7 +2,7 @@
 
 Python library for composable YAML configuration. Callers own their schemas and product policy. Conric provides explicit safe loading, deterministic composition, winning-value provenance, unresolved secret references and callable validation at nested paths.
 
-Python 3.11 or later is required. The managed development environment is defined by `pyproject.toml`, `.python-version` and `uv.lock`. PyYAML is the runtime dependency. Original code is [MIT](LICENSE); independently installed dependencies retain their own licenses. Version 1.0.0 stabilizes the public Python API and keeps the configuration format and behavior of 0.1.0. See [release preparation](RELEASE.md), [changes](CHANGELOG.md) and [provenance](PROVENANCE.md).
+Python 3.11 or later is required. The managed development environment is defined by `pyproject.toml`, `.python-version` and `uv.lock`. PyYAML is the runtime dependency. Original code is [MIT](LICENSE); independently installed dependencies retain their own licenses. Version 1.0.1 fixes temporary storage cleanup in repository tests and keeps the public API and configuration behavior of 1.0.0. See [release preparation](RELEASE.md), [changes](CHANGELOG.md) and [provenance](PROVENANCE.md).
 
 From this directory, run the synthetic example with the locked environment:
 
@@ -40,7 +40,7 @@ uv pip install .
 In an activated environment, install an inspected local wheel instead:
 
 ```sh
-uv pip install ./conric-1.0.0-py3-none-any.whl
+uv pip install ./conric-1.0.1-py3-none-any.whl
 ```
 
 These examples assume uv and a selected environment already exist. They do not claim registry availability. For reproducible installation of the exact locked runtime and inspected artifacts, follow the release procedure. Run `examples/composition.py` using that environment’s Python from outside the source tree to observe provider preservation, secret-reference redaction and independent local-only refusals.

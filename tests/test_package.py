@@ -288,7 +288,7 @@ def test_clean_snapshot_artifacts_license_rebuild_and_install(tmp_path):
             cwd=tmp_path,
             env=environment,
         )
-    artifacts = ("conric-1.0.0-py3-none-any.whl", "conric-1.0.0.tar.gz")
+    artifacts = ("conric-1.0.1-py3-none-any.whl", "conric-1.0.1.tar.gz")
     assert all(
         (tmp_path / "dist-a" / n).read_bytes() == (tmp_path / "dist-b" / n).read_bytes()
         for n in artifacts
@@ -296,12 +296,12 @@ def test_clean_snapshot_artifacts_license_rebuild_and_install(tmp_path):
     wheel = tmp_path / "dist-a" / artifacts[0]
     with zipfile.ZipFile(wheel) as archive:
         expected = {"conric/__init__.py", "conric/config.py", "conric/py.typed"} | {
-            "conric-1.0.0.dist-info/" + n
+            "conric-1.0.1.dist-info/" + n
             for n in ("METADATA", "WHEEL", "RECORD", "licenses/LICENSE")
         }
         assert set(archive.namelist()) == expected, "WHEEL_INVENTORY"
         metadata = email.parser.BytesParser().parsebytes(
-            archive.read("conric-1.0.0.dist-info/METADATA")
+            archive.read("conric-1.0.1.dist-info/METADATA")
         )
         assert (
             metadata["Name"],
@@ -310,18 +310,18 @@ def test_clean_snapshot_artifacts_license_rebuild_and_install(tmp_path):
             metadata.get_all("License-File"),
         ) == (
             "conric",
-            "1.0.0",
+            "1.0.1",
             "MIT",
             ["LICENSE"],
         ), "MIT_METADATA"
         assert (
-            archive.read("conric-1.0.0.dist-info/licenses/LICENSE")
+            archive.read("conric-1.0.1.dist-info/licenses/LICENSE")
             == (first / "LICENSE").read_bytes()
         ), "WHEEL_LICENSE"
     extracted = tmp_path / "extracted"
     with tarfile.open(tmp_path / "dist-a" / artifacts[1]) as archive:
         members = archive.getmembers()
-        assert {m.name.removeprefix("conric-1.0.0/") for m in members} == PUBLIC_FILES | {
+        assert {m.name.removeprefix("conric-1.0.1/") for m in members} == PUBLIC_FILES | {
             "PKG-INFO"
         }, "SDIST_INVENTORY"
         assert all(
@@ -334,7 +334,7 @@ def test_clean_snapshot_artifacts_license_rebuild_and_install(tmp_path):
         "build",
         "--offline",
         "--wheel",
-        str(extracted / "conric-1.0.0"),
+        str(extracted / "conric-1.0.1"),
         "--out-dir",
         str(tmp_path / "rebuilt"),
         cwd=tmp_path,
@@ -390,7 +390,7 @@ def test_clean_snapshot_artifacts_license_rebuild_and_install(tmp_path):
         "-I",
         "-c",
         "import conric; from pathlib import Path; from importlib.metadata import version; "
-        + "assert conric.__version__ == version('conric') == '1.0.0', 'INSTALLED_VERSION'; "
+        + "assert conric.__version__ == version('conric') == '1.0.1', 'INSTALLED_VERSION'; "
         + "assert all(not Path(conric.__file__).resolve().is_relative_to(Path(p)) for p in "
         + repr([str(original), str(first), str(second)])
         + "), 'INSTALLED_PROVENANCE'",
